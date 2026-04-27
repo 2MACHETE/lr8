@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<VBox alignment="CENTER" prefHeight="410.0" prefWidth="419.0" spacing="10.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.lr8.P2PController">
+    <padding>
+        <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+    </padding>
+
+    <Label prefHeight="35.0" prefWidth="180.0" style="-fx-font-size: 16px; -fx-font-weight: bold;" text="Раздор, голосовой чат" textFill="#9e0f9b" textOverrun="WORD_ELLIPSIS">
+      <font>
+         <Font name="Calibri Bold" size="29.0" />
+      </font></Label>
+
+    <HBox spacing="10">
+        <Label text="ник:" />
+        <TextField fx:id="nicknameField" prefWidth="150" />
+        <Label text="TCP порт" />
+        <TextField fx:id="tcpPortField" prefWidth="80" />
+    </HBox>
+
+    <HBox spacing="10">
+        <Button onAction="#startListening" text="Залогиниться" />
+        <Button onAction="#stopListening" text="Разлогиниться" />
+    </HBox>
+
+    <Label text="Юзеры в сети:" />
+    <ListView fx:id="onlineUsersList" prefHeight="150" />
+
+    <HBox spacing="10">
+        <Label text="Удалённый ip" />
+        <TextField fx:id="remoteIpField" prefWidth="120" />
+        <Label text="Удалённый порт:" />
+        <TextField fx:id="remotePortField" prefWidth="80" />
+    </HBox>
+
+    <HBox spacing="10">
+        <Button onAction="#initiateCall" text="Позвонить" />
+        <Button onAction="#endCall" text="Закончить звонок" />
+    </HBox>
+
+    <Label fx:id="statusLabel" text="Статус: не начато" />
+    <Label fx:id="callDurationLabel" style="-fx-font-size: 14px; -fx-font-weight: bold;" text="Длительность разговора: 00:00:00" />
+</VBox>
